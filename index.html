@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Please Be My Valentine 💘</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    /* BLURRY HEART BACKGROUND */
+    .bg-heart {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: red;
+      transform: rotate(45deg);
+      filter: blur(80px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .bg-heart::before,
+    .bg-heart::after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .bg-heart::before {
+      top: -300px;
+      left: 0;
+    }
+
+    .bg-heart::after {
+      left: -300px;
+      top: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    h1 {
+      color: red;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: red;
+      color: white;
+    }
+
+    #noBtn {
+      background: white;
+      color: red;
+      border: 2px solid red;
+      position: relative;
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: fixed;
+      color: red;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    /* NO SCREEN */
+    .no-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .exclamation {
+      font-size: 80px;
+      color: red;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-heart"></div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="clickSound">
+    <source src="click.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="mainScreen">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p>choose wisely😝</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😅</button>
+    </div>
+
+    <footer>© Created with love by S’phokuhle ♡</footer>
+  </div>
+
+  <!-- NO RESPONSE SCREEN -->
+  <div class="container no-screen" id="noScreen">
+    <div class="exclamation">❗</div>
+    <p><strong>Oops!</strong><br>
+      I'm afraid, I'm not taking no for an answer 😝</p>
+    <button id="backBtn">Try again</button>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const clickSound = document.getElementById("clickSound");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const mainScreen = document.getElementById("mainScreen");
+    const noScreen = document.getElementById("noScreen");
+    const backBtn = document.getElementById("backBtn");
+
+    // MUSIC START AFTER FIRST CLICK
+    document.body.addEventListener("click", () => {
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+
+    // RUNAWAY NO BUTTON
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // CLICK NO
+    noBtn.addEventListener("click", () => {
+      clickSound.play();
+      mainScreen.style.display = "none";
+      noScreen.style.display = "block";
+    });
+
+    // BACK BUTTON
+    backBtn.addEventListener("click", () => {
+      noScreen.style.display = "none";
+      mainScreen.style.display = "block";
+      noBtn.style.display = "none"; // ONLY YES REMAINS
+    });
+
+    // YES BUTTON
+    yesBtn.addEventListener("click", () => {
+      alert("YAYYY 💖 Happy Valentine's Day!");
+    });
+
+    // FLOATING HEARTS
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
